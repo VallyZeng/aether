@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.jetlinks.plugin</groupId>
+        <artifactId>jetlinks-plugin</artifactId>
+        <version>1.0.5</version>
+    </parent>
+
+    <artifactId>plugin-generator</artifactId>
+
+    <name>JetLinks Plugin SDK Generator</name>
+    <description>插件SDK生成器模块</description>
+    <properties>
+    </properties>
+
+    <dependencies>
+        <!-- 原tag版本依赖于1.0.0-snapshot，于jetlinks-community依赖不符合，故改动 -->
+        <dependency>
+            <groupId>org.jetlinks.sdk</groupId>
+            <artifactId>jetlinks-sdk-generator</artifactId>
+            <version>1.1.0</version>
+        </dependency>
+
+    </dependencies>
+
+</project>

@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>org.aether</groupId>
+    <artifactId>aether-parent</artifactId>
+    <version>2.10.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <name>Aether Parent</name>
+    <description>JetLinks IoT Platform - Unified Aether Parent POM</description>
+
+    <!-- 模块聚合 - 按依赖顺序排列 -->
+    <modules>
+        <!-- 基础工具层 -->
+        <module>hsweb-utils</module>
+
+        <!-- ORM 层 -->
+        <module>hsweb-easy-orm</module>
+
+        <!-- 业务框架层 -->
+        <module>hsweb-framework</module>
+
+        <module>hsweb-expands</module>
+
+        <!-- 数据处理层 -->
+        <module>reactor-ql</module>
+        <module>reactor-excel</module>
+        <!-- 核心层 规则引擎-核心-支持库 -->
+        <module>jetlinks</module>
+
+        <!-- 插件系统层 -->
+        <module>jetlinks-plugin</module>
+
+        <!-- SDK 层 -->
+        <module>jetlinks-sdk</module>
+
+        <!-- 官方协议层 -->
+        <module>jetlinks-official-protocol</module>
+
+        <!-- 社区应用层 -->
+        <module>jetlinks-community</module>
+    </modules>
+    <!-- 许可信息 -->
+    <licenses>
+        <license>
+            <name>The Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <!-- 开发者信息 -->
+    <developers>
+        <developer>
+            <id>aether</id>
+            <name>yifengJ</name>
+            <email>zzyyfeng@gmail.com</email>
+            <roles>
+                <role>Owner</role>
+            </roles>
+            <timezone>+8</timezone>
+        </developer>
+    </developers>
+
+    <!-- SCM 信息（请替换为实际仓库地址） -->
+    <scm>
+        <connection>scm:git:https://gitee.com/yfengJ/aether.git</connection>
+        <developerConnection>scm:git@gitee.com:yfengJ/aether.git</developerConnection>
+        <url>https://gitee.com/yfengJ/aether</url>
+        <tag>${project.version}</tag>
+    </scm>
+
+    <!-- Issue 管理 -->
+    <issueManagement>
+        <system>Gitee</system>
+        <url>https://gitee.com/yfengJ/aether/issues</url>
+    </issueManagement>
+
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.build.locales>zh_CN</project.build.locales>
+        <java.version>21</java.version>
+        <project.build.jdk>${java.version}</project.build.jdk>
+        <maven.compiler.source>${java.version}</maven.compiler.source>
+        <maven.compiler.target>${java.version}</maven.compiler.target>
+
+        <!-- Aether 子模块版本 (统一管理) -->
+        <aether.hsweb-utils.version>3.0.5</aether.hsweb-utils.version>
+        <aether.hsweb-easy-orm.version>4.2.1</aether.hsweb-easy-orm.version>
+        <aether.hsweb-framework.version>5.0.1</aether.hsweb-framework.version>
+        <aether.reactor-ql.version>1.0.20</aether.reactor-ql.version>
+        <aether.rule-engine.version>1.3.1</aether.rule-engine.version>
+        <aether.jetlinks.version>1.3.1</aether.jetlinks.version>
+        <aether.jetlinks-core.version>1.3.1</aether.jetlinks-core.version>
+        <aether.jetlinks-plugin.version>1.0.5</aether.jetlinks-plugin.version>
+        <aether.jetlinks-sdk.version>1.1.0</aether.jetlinks-sdk.version>
+
+        <!-- 第三方依赖版本 (继承自 jetlinks-community) -->
+        <spring.boot.version>3.4.7</spring.boot.version>
+        <spring.framework.version>6.2.8</spring.framework.version>
+        <r2dbc.version>Borca-SR2</r2dbc.version>
+        <netty.version>4.1.122.Final</netty.version>
+        <elasticsearch.version>8.15.4</elasticsearch.version>
+        <elasticsearch7x.version>7.17.26</elasticsearch7x.version>
+        <reactor.version>2024.0.8</reactor.version>
+        <log4j.version>2.24.3</log4j.version>
+        <slf4j.version>2.0.16</slf4j.version>
+        <logback.version>1.5.12</logback.version>
+        <jackson.version>2.17.1</jackson.version>
+    </properties>
+
+    <!-- 依赖管理 - 优先使用本地模块 -->
+    <dependencyManagement>
+        <dependencies>
+            <!-- 本地 Aether 模块引用 -->
+            <dependency>
+                <groupId>org.hswebframework</groupId>
+                <artifactId>hsweb-utils</artifactId>
+                <version>${aether.hsweb-utils.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.hswebframework</groupId>
+                <artifactId>hsweb-easy-orm-core</artifactId>
+                <version>${aether.hsweb-easy-orm.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.hswebframework</groupId>
+                <artifactId>hsweb-easy-orm-rdb</artifactId>
+                <version>${aether.hsweb-easy-orm.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.hswebframework.web</groupId>
+                <artifactId>hsweb-framework</artifactId>
+                <version>${aether.hsweb-framework.version}</version>
+                <type>pom</type>
+            </dependency>
+
+            <dependency>
+                <groupId>org.hswebframework.web</groupId>
+                <artifactId>hsweb-core</artifactId>
+                <version>${aether.hsweb-framework.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.jetlinks</groupId>
+                <artifactId>reactor-ql</artifactId>
+                <version>${aether.reactor-ql.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.jetlinks</groupId>
+                <artifactId>rule-engine-api</artifactId>
+                <version>${aether.rule-engine.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.jetlinks</groupId>
+                <artifactId>rule-engine-support</artifactId>
+                <version>${aether.rule-engine.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.jetlinks</groupId>
+                <artifactId>jetlinks-core</artifactId>
+                <version>${aether.jetlinks-core.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.jetlinks</groupId>
+                <artifactId>jetlinks-supports</artifactId>
+                <version>${aether.jetlinks.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.jetlinks.plugin</groupId>
+                <artifactId>plugin-internal</artifactId>
+                <version>${aether.jetlinks-plugin.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.jetlinks.sdk</groupId>
+                <artifactId>jetlinks-sdk-api</artifactId>
+                <version>${aether.jetlinks-sdk.version}</version>
+            </dependency>
+
+            <!-- 导入 jetlinks-community 的依赖管理 -->
+            <dependency>
+                <groupId>org.jetlinks.community</groupId>
+                <artifactId>jetlinks-community</artifactId>
+                <version>${project.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <!-- 构建配置 -->
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.14.0</version>
+                    <configuration>
+                        <source>${project.build.jdk}</source>
+                        <target>${project.build.jdk}</target>
+                        <encoding>${project.build.sourceEncoding}</encoding>
+                    </configuration>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-source-plugin</artifactId>
+                    <version>3.3.1</version>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>2.22.0</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+
+    <!-- 仓库配置 -->
+    <repositories>
+        <repository>
+            <id>aliyun-nexus</id>
+            <name>aliyun</name>
+            <url>https://maven.aliyun.com/nexus/content/groups/public/</url>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </repository>
+
+        <repository>
+            <id>maven-central</id>
+            <name>central</name>
+            <url>https://repo1.maven.org/maven2/</url>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </repository>
+
+        <repository>
+            <id>hsweb-nexus</id>
+            <name>Nexus Release Repository</name>
+            <url>https://nexus.jetlinks.cn/content/groups/public/</url>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+                <updatePolicy>always</updatePolicy>
+            </snapshots>
+        </repository>
+    </repositories>
+
+    <pluginRepositories>
+        <pluginRepository>
+            <id>aliyun-nexus</id>
+            <name>aliyun</name>
+            <url>https://maven.aliyun.com/nexus/content/groups/public/</url>
+        </pluginRepository>
+        <pluginRepository>
+            <id>central</id>
+            <name>Maven Central</name>
+            <url>https://repo.maven.apache.org/maven2</url>
+        </pluginRepository>
+    </pluginRepositories>
+
+</project>

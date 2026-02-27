@@ -1,0 +1,57 @@
+Aether - JetLinks IoT Platform
+Copyright [2025] yifengJ
+
+This product includes software developed by:
+
+- JetLinks Project
+  https://github.com/jetlinks/jetlinks-community
+  https://github.com/jetlinks/reactor-ql
+  https://github.com/jetlinks/jetlinks-plugin
+  https://github.com/jetlinks/jetlinks
+  Copyright JetLinks Project Contributors
+  Licensed under the Apache License, Version 2.0
+
+- HSWeb Framework
+  https://github.com/hs-web/hsweb-framework
+  https://github.com/hs-web/hsweb-easy-orm
+  https://github.com/hs-web/hsweb-utils
+  Copyright HSWeb Framework Contributors
+  Licensed under the Apache License, Version 2.0
+
+Portions of this product include the following third-party software:
+
+- Spring Framework and Spring Boot
+  Copyright Pivotal Software, Inc.
+  Licensed under the Apache License, Version 2.0
+
+- Reactor Project
+  Copyright Pivotal Software, Inc.
+  Licensed under the Apache License, Version 2.0
+
+- Netty
+  Copyright The Netty Project
+  Licensed under the Apache License, Version 2.0
+
+- Elasticsearch
+  Copyright Elasticsearch B.V.
+  Licensed under the Apache License, Version 2.0
+
+- Jackson JSON Processor
+  Copyright FasterXML
+  Licensed under the Apache License, Version 2.0
+
+- Apache Commons
+  Copyright The Apache Software Foundation
+  Licensed under the Apache License, Version 2.0
+
+- Logback
+  Copyright QOS.ch
+  Licensed under the Eclipse Public License 1.0
+
+- JNA (Java Native Access)
+  Copyright Timothy Wall and others
+  Licensed under the GNU Lesser General Public License v2.1 or later
+  See licenses/third-party-licenses.txt for more details
+
+For a complete list of third-party licenses, please see:
+licenses/third-party-licenses.txt

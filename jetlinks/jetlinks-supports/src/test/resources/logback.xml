@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<configuration>
+    <logger name="io.netty" level="warn"/>
+    　
+    <logger name="reactor.netty" level="warn"/>
+    <logger name="org.apache" level="warn"/>
+    <logger name="io.lettuce" level="warn"/>
+    <logger name="org.springframework" level="warn"/>
+    <logger name="io.rsocket.FrameLogger" level="warn"/>
+    　<logger name="org.jetlinks.core.utils" level="warn"/>
+    　<logger name="org.jetlinks.core.codec.Codecs" level="warn"/>
+    　
+    <logger name="io.scalecube" level="warn"/>
+    　
+    <logger name="org.jetlinks" level="warn"/>
+    <logger name="org.jetlinks.core.event.TopicPayload" level="debug"/>
+    <logger name="org.jetlinks.supports.ipc" level="debug"/>
+    <logger name="org.jetlinks.core" level="debug"/>
+    <!--    <logger name="ipc" level="trace"/>-->
+
+    <!--    　<logger name="org.jetlinks.supports.cluster" level="trace"/>-->
+    　  <logger name="org.jetlinks.supports.device.session.AbstractDeviceSessionManager" level="trace"/>
+
+    <logger name="org.jetlinks.supports.scalecube.ExtendedClusterImpl" level="debug"/>
+
+    <logger name="org.jetlinks.supports.scalecube.rpc.ScalecubeRpcManager" level="debug"/>
+
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{35} - %msg %n</pattern>
+        </encoder>
+    </appender>
+
+    <root level="info">
+        <appender-ref ref="STDOUT"/>
+    </root>
+</configuration>

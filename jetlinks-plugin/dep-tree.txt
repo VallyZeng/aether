@@ -1,0 +1,2 @@
+org.jetlinks.plugin:jetlinks-plugin:pom:1.0.5
+\- org.projectlombok:lombok:jar:1.18.30:provided

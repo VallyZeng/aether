@@ -1,0 +1,136 @@
+org.jetlinks:rule-engine-cluster:jar:1.3.1
++- org.jetlinks:rule-engine-support:jar:1.3.1:compile
+|  +- org.jetlinks:rule-engine-api:jar:1.3.1:compile
+|  +- org.jetlinks:jetlinks-core:jar:1.3.1:compile
+|  |  +- com.alibaba:fastjson:jar:1.2.83:compile
+|  |  +- io.projectreactor.addons:reactor-extra:jar:3.5.2:compile
+|  |  +- com.google.code.findbugs:jsr305:jar:3.0.2:compile
+|  |  +- commons-codec:commons-codec:jar:1.17.2:compile
+|  |  +- org.synchronoss.cloud:nio-multipart-parser:jar:1.1.0:compile
+|  |  |  \- org.synchronoss.cloud:nio-stream-storage:jar:1.1.3:compile
+|  |  +- org.jctools:jctools-core:jar:2.1.2:compile
+|  |  +- io.opentelemetry:opentelemetry-api:jar:1.39.0:compile
+|  |  |  \- io.opentelemetry:opentelemetry-context:jar:1.39.0:compile
+|  |  +- io.netty:netty-codec-mqtt:jar:4.1.123.Final:compile
+|  |  +- io.netty:netty-handler:jar:4.1.123.Final:compile
+|  |  |  \- io.netty:netty-transport-native-unix-common:jar:4.1.123.Final:compile
+|  |  \- com.fasterxml.jackson.dataformat:jackson-dataformat-xml:jar:2.17.1:compile
+|  |     +- org.codehaus.woodstox:stax2-api:jar:4.2.2:compile
+|  |     \- com.fasterxml.woodstox:woodstox-core:jar:6.6.2:compile
+|  \- org.hswebframework.web:hsweb-core:jar:5.0.1:compile
+|     +- com.github.spotbugs:spotbugs-annotations:jar:4.8.6:compile
+|     +- org.javassist:javassist:jar:3.30.2-GA:compile
+|     +- com.fasterxml.jackson.core:jackson-databind:jar:2.17.1:compile
+|     +- org.springframework:spring-context:jar:6.2.10:compile
+|     |  +- org.springframework:spring-beans:jar:6.2.10:compile
+|     |  +- org.springframework:spring-expression:jar:6.2.10:compile
+|     |  \- io.micrometer:micrometer-observation:jar:1.14.10:compile
+|     |     \- io.micrometer:micrometer-commons:jar:1.14.10:compile
+|     +- org.springframework:spring-web:jar:6.2.10:compile
+|     +- commons-beanutils:commons-beanutils:jar:1.11.0:compile
+|     |  \- commons-collections:commons-collections:jar:3.2.2:compile
+|     +- jakarta.validation:jakarta.validation-api:jar:3.0.2:compile
+|     +- org.glassfish.expressly:expressly:jar:5.0.0:compile
+|     |  \- jakarta.el:jakarta.el-api:jar:5.0.0:compile
+|     +- jakarta.annotation:jakarta.annotation-api:jar:2.1.1:compile
+|     +- org.springframework:spring-aspects:jar:6.2.10:compile
+|     |  \- org.aspectj:aspectjweaver:jar:1.9.24:compile
+|     +- io.swagger.core.v3:swagger-annotations:jar:2.1.4:compile
+|     +- org.hibernate.validator:hibernate-validator:jar:8.0.3.Final:compile
+|     |  +- org.jboss.logging:jboss-logging:jar:3.6.1.Final:compile
+|     |  \- com.fasterxml:classmate:jar:1.7.0:compile
+|     +- io.netty:netty-common:jar:4.1.123.Final:compile
+|     +- io.seruco.encoding:base62:jar:0.1.3:compile
+|     +- org.apache.commons:commons-collections4:jar:4.5.0:compile
+|     +- org.hswebframework:hsweb-easy-orm-core:jar:4.2.1:compile
+|     \- org.springframework:spring-context-indexer:jar:6.2.10:compile
++- org.jetlinks:jetlinks-supports:jar:1.3.1:compile
+|  +- com.google.guava:guava:jar:33.4.8-jre:compile
+|  |  +- com.google.guava:failureaccess:jar:1.0.3:compile
+|  |  +- com.google.guava:listenablefuture:jar:9999.0-empty-to-avoid-conflict-with-guava:compile
+|  |  +- org.jspecify:jspecify:jar:1.0.0:compile
+|  |  +- com.google.errorprone:error_prone_annotations:jar:2.36.0:compile
+|  |  \- com.google.j2objc:j2objc-annotations:jar:3.0.0:compile
+|  +- io.scalecube:scalecube-cluster:jar:2.6.12:compile
+|  |  +- io.scalecube:scalecube-commons:jar:1.0.18:compile
+|  |  +- io.scalecube:scalecube-transport-api:jar:2.6.12:compile
+|  |  \- io.scalecube:scalecube-cluster-api:jar:2.6.12:compile
+|  +- io.scalecube:scalecube-services:jar:2.10.23:compile
+|  |  \- io.scalecube:scalecube-services-api:jar:2.10.23:compile
+|  +- io.scalecube:scalecube-services-discovery:jar:2.10.23:compile
+|  +- io.scalecube:scalecube-services-transport-rsocket:jar:2.10.23:compile
+|  |  \- io.scalecube:scalecube-services-bytebuf-codec:jar:2.10.23:compile
+|  +- io.scalecube:scalecube-transport-netty:jar:2.6.12:compile
+|  +- io.scalecube:scalecube-services-transport-jackson:jar:2.10.23:compile
+|  |  \- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.17.1:compile
+|  +- io.scalecube:scalecube-services-transport-protostuff:jar:2.10.23:compile
+|  |  +- io.protostuff:protostuff-core:jar:1.6.0:compile
+|  |  |  \- io.protostuff:protostuff-api:jar:1.6.0:compile
+|  |  +- io.protostuff:protostuff-collectionschema:jar:1.6.0:compile
+|  |  \- io.protostuff:protostuff-runtime:jar:1.6.0:compile
+|  +- io.projectreactor.netty:reactor-netty:jar:1.2.8:compile
+|  |  +- io.projectreactor.netty:reactor-netty-core:jar:1.2.8:compile
+|  |  |  +- io.netty:netty-handler-proxy:jar:4.1.123.Final:compile
+|  |  |  |  \- io.netty:netty-codec-socks:jar:4.1.123.Final:compile
+|  |  |  +- io.netty:netty-resolver-dns-native-macos:jar:osx-x86_64:4.1.123.Final:compile
+|  |  |  |  \- io.netty:netty-resolver-dns-classes-macos:jar:4.1.123.Final:compile
+|  |  |  \- io.netty:netty-transport-native-epoll:jar:linux-x86_64:4.1.123.Final:compile
+|  |  |     \- io.netty:netty-transport-classes-epoll:jar:4.1.123.Final:compile
+|  |  +- io.projectreactor.netty:reactor-netty-http:jar:1.2.8:compile
+|  |  |  \- io.netty:netty-codec-http2:jar:4.1.123.Final:compile
+|  |  \- io.projectreactor.netty.incubator:reactor-netty-incubator-quic:jar:0.2.8:runtime
+|  |     \- io.netty.incubator:netty-incubator-codec-native-quic:jar:linux-x86_64:0.0.73.Final:runtime
+|  |        \- io.netty.incubator:netty-incubator-codec-classes-quic:jar:0.0.73.Final:runtime
+|  +- io.netty:netty-resolver-dns:jar:4.1.123.Final:compile
+|  |  +- io.netty:netty-resolver:jar:4.1.123.Final:compile
+|  |  +- io.netty:netty-transport:jar:4.1.123.Final:compile
+|  |  +- io.netty:netty-codec:jar:4.1.123.Final:compile
+|  |  \- io.netty:netty-codec-dns:jar:4.1.123.Final:compile
+|  +- io.netty:netty-codec-http:jar:4.1.123.Final:compile
+|  +- com.fasterxml.jackson.core:jackson-core:jar:2.17.1:compile
+|  +- net.bytebuddy:byte-buddy:jar:1.15.11:compile
+|  \- com.fasterxml.jackson.module:jackson-module-jsonSchema:jar:2.17.1:compile
+|     +- javax.validation:validation-api:jar:1.1.0.Final:compile
+|     \- com.fasterxml.jackson.core:jackson-annotations:jar:2.17.1:compile
++- org.hswebframework:hsweb-expands-script:jar:3.0.2:test
+|  +- org.hswebframework:hsweb-utils:jar:3.0.4:compile
+|  |  \- joda-time:joda-time:jar:2.7:compile
+|  \- org.hswebframework:hsweb-expands-security:jar:3.0.2:test
++- io.projectreactor:reactor-core:jar:3.7.8:compile
+|  \- org.reactivestreams:reactive-streams:jar:1.0.4:compile
++- io.rsocket:rsocket-core:jar:1.0.5:compile (optional)
+|  \- io.netty:netty-buffer:jar:4.1.123.Final:compile
++- io.rsocket:rsocket-transport-netty:jar:1.0.5:compile (optional)
++- io.projectreactor:reactor-test:jar:3.7.8:test
++- org.springframework.boot:spring-boot-starter-data-redis:jar:3.4.9:compile (optional)
+|  +- org.springframework.boot:spring-boot-starter:jar:3.4.9:compile (optional)
+|  |  +- org.springframework.boot:spring-boot-autoconfigure:jar:3.4.9:compile (optional)
+|  |  +- org.springframework.boot:spring-boot-starter-logging:jar:3.4.9:compile (optional)
+|  |  |  +- org.apache.logging.log4j:log4j-to-slf4j:jar:2.13.2:compile (optional)
+|  |  |  |  \- org.apache.logging.log4j:log4j-api:jar:2.13.2:compile (optional)
+|  |  |  \- org.slf4j:jul-to-slf4j:jar:2.0.17:compile (optional)
+|  |  \- org.yaml:snakeyaml:jar:1.26:compile (optional)
+|  +- io.lettuce:lettuce-core:jar:6.4.2.RELEASE:compile (optional)
+|  \- org.springframework.data:spring-data-redis:jar:3.4.9:compile (optional)
+|     +- org.springframework.data:spring-data-keyvalue:jar:3.4.9:compile (optional)
+|     |  \- org.springframework.data:spring-data-commons:jar:3.4.9:compile (optional)
+|     +- org.springframework:spring-tx:jar:6.2.10:compile (optional)
+|     +- org.springframework:spring-oxm:jar:6.2.10:compile (optional)
+|     |  \- jakarta.xml.bind:jakarta.xml.bind-api:jar:4.0.2:runtime (optional)
+|     |     \- jakarta.activation:jakarta.activation-api:jar:2.1.3:runtime (optional)
+|     +- org.springframework:spring-aop:jar:6.2.10:compile
+|     \- org.springframework:spring-context-support:jar:6.2.10:compile (optional)
++- org.springframework.boot:spring-boot-test:jar:3.4.9:compile (optional)
+|  \- org.springframework.boot:spring-boot:jar:3.4.9:compile (optional)
++- org.springframework:spring-test:jar:6.2.10:test
+|  \- org.springframework:spring-core:jar:6.2.10:compile
+|     \- org.springframework:spring-jcl:jar:6.2.10:compile
++- junit:junit:jar:4.13.1:test
+|  \- org.hamcrest:hamcrest-core:jar:2.2:test
+|     \- org.hamcrest:hamcrest:jar:2.2:test
++- com.h2database:h2:jar:2.2.224:test
++- org.slf4j:slf4j-api:jar:2.0.17:compile
++- ch.qos.logback:logback-classic:jar:1.5.17:test
+|  \- ch.qos.logback:logback-core:jar:1.5.17:test
++- org.projectlombok:lombok:jar:1.18.42:provided
+\- javax.annotation:javax.annotation-api:jar:1.3.2:compile
