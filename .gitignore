@@ -102,3 +102,11 @@ temp/
 
 # Runtime data directory
 data/
+
+# Windows reserved device names
+nul
+con
+prn
+aux
+com1-com9
+lpt1-lpt9
