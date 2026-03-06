@@ -56,7 +56,8 @@
         <slf4j.version>2.0.17</slf4j.version>
         <logback.version>1.5.17</logback.version>
         <jetlinks.core.version>1.3.1</jetlinks.core.version>
-        <hsweb.framework.version>5.0.1</hsweb.framework.version>
+        <!-- 原为4.0.19->5.0.1->现在 -->
+        <hsweb.framework.version>5.0.2-SNAPSHOT</hsweb.framework.version>
         <reactor.ql.version>1.0.20</reactor.ql.version>
         <spring.boot.version>3.4.7</spring.boot.version>
     </properties>

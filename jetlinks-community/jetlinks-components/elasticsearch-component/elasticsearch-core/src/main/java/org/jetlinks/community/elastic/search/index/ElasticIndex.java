@@ -18,6 +18,7 @@ package org.jetlinks.community.elastic.search.index;
 /**
  * @version 1.0
  **/
+@Deprecated
 public interface ElasticIndex {
 
     String getIndex();

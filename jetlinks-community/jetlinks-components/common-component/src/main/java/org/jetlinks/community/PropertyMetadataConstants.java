@@ -16,6 +16,7 @@
 package org.jetlinks.community;
 
 import org.jetlinks.community.utils.ConverterUtils;
+import org.jetlinks.core.config.ConfigKey;
 import org.jetlinks.core.message.DeviceMessage;
 import org.jetlinks.core.message.HeaderKey;
 import org.jetlinks.core.metadata.PropertyMetadata;
@@ -71,38 +72,34 @@ public interface PropertyMetadataConstants {
      * 属性读写模式
      */
     interface AccessMode {
-        String id = "accessMode";
+        String id = "type";
 
         //读
-        String read = "r";
+        String read = "read";
         //写
-        String write = "w";
+        String write = "write";
         //上报
-        String report = "u";
+        String report = "report";
 
         static boolean isRead(PropertyMetadata property) {
             return property
                 .getExpand(id)
                 .map(val -> val.toString().contains(read))
-                .orElse(true);
+                .orElse(false);
         }
 
         static boolean isWrite(PropertyMetadata property) {
             return property
                 .getExpand(id)
                 .map(val -> val.toString().contains(write))
-                .orElseGet(() -> property
-                    .getExpand("readOnly")
-                    .map(readOnly -> !CastUtils.castBoolean(readOnly))
-                    .orElse(true)
-                );
+                .orElse(false);
         }
 
         static boolean isReport(PropertyMetadata property) {
             return property
                 .getExpand(id)
                 .map(val -> val.toString().contains(report))
-                .orElse(true);
+                .orElse(false);
         }
     }
 
@@ -110,7 +107,7 @@ public interface PropertyMetadataConstants {
         String id = "metrics";
 
 
-        static Map<String,Object> metricsToExpands(List<PropertyMetric> metrics) {
+        static Map<String, Object> metricsToExpands(List<PropertyMetric> metrics) {
             return Collections.singletonMap(id, metrics);
         }
 
@@ -126,7 +123,7 @@ public interface PropertyMetadataConstants {
                 .getExpand(id)
                 .map(obj -> {
                     for (PropertyMetric propertyMetric : ConverterUtils.convertToList(obj, PropertyMetric::of)) {
-                        if(Objects.equals(metric, propertyMetric.getId())){
+                        if (Objects.equals(metric, propertyMetric.getId())) {
                             return propertyMetric;
                         }
                     }
@@ -134,5 +131,23 @@ public interface PropertyMetadataConstants {
                 });
         }
 
+    }
+
+    interface Group {
+        ConfigKey<String> id = ConfigKey.of("groupId", "分组ID", String.class);
+        ConfigKey<String> name = ConfigKey.of("groupName", "分组名称", String.class);
+
+
+        static String getId(PropertyMetadata metadata) {
+            return metadata
+                .getExpand(id)
+                .orElse("");
+        }
+
+        static String getName(PropertyMetadata metadata) {
+            return metadata
+                .getExpand(name)
+                .orElse("");
+        }
     }
 }

@@ -1,9 +1,9 @@
 server:
-    port: 18848
+    port: 8848
 
 spring:
     profiles:
-        active: default
+        active: default,dev,local
     application:
         name: jetlinks-platform
     jackson:
@@ -31,7 +31,7 @@ spring:
         # 如果需要使用elasticsearch,请勾选es7x profile或者手动引入es依赖,具体在pom.xml搜索es7x.并配置elasticsearch相关配置
         # 数据库说明: https://hanta.yuque.com/px7kg1/dev/tw77qae6b08bcdfh
         # 注意:切换了数据库easyorm相关配置也要修改
-        #        url: r2dbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_DATABASE}?ssl=false&allowPublicKeyRetrieval=true&serverZoneId=Asia/Shanghai
+        # url: r2dbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_DATABASE}?ssl=false&serverZoneId=Asia/Shanghai
         username: ${DB_USERNAME:postgres}
         password: ${DB_PASSWORD:jetlinks}
         pool:
@@ -56,11 +56,12 @@ timescaledb:
     # 默认使用timescaledb来存储设备数据,如果使用mysql,需要设置为false或配置shared-spring为false以及r2dbc相关配置.
     enabled: true
     shared-spring: true # 默认共享spring的连接
-    r2dbc: # 这里仅支持timescaledb,请勿修改成其他数据库.
-        url: r2dbc:postgresql://${TIMESCALEDB_HOST}:5432/${DB_DATABASE}
-        username: ${TIMESCALEDB_USERNAME}
-        password: ${TIMESCALEDB_PASSWORD}
+    #    r2dbc: # 这里仅支持timescaledb,请勿修改成其他数据库.
+    #        url: r2dbc:postgresql://localhost:15432/jetlinks
+    #        username: postgres
+    #        password: p@ssw0rd
     schema: ${TIMESCALEDB_SCHEMA:${easyorm.default-schema}} # timescaledb的schema,默认public
+    function-schema: ${TIMESCALEDB_FUNCTION_SCHEMA:${timescaledb.schema}} #时序数据所用到相关函数所在的schema
     time-series:
         enabled: true
         retention-policies:
@@ -75,18 +76,13 @@ timescaledb:
 #        retention-policy: 30d # 保留策略,30天
 #        chunk-time-interval: 1d # 分区时间间隔,1天
 tdengine:
-    enabled: true #开启tdengine
-    database: jetlinks  #使用jetlinks数据库，如果不存在需要手动创建数据库
-    connector: restful # 目前仅支持restful
-    write-type: schemaless # 默认使用schemaless方式写入数据
+    enabled: false # 使用tdengine来存储设备数据
+    database: jetlinks
     restful:
         endpoints:
-            - ${TDENGINE_ENDPOINT} #此处使用FQDN方式进行连接 多节点可配置多个连接地址
-        username: ${TDENGINE_USERNAME} #默认用户名
-        password: ${TDENGINE_PASSWORD} #默认密码`
-        max-in-memory-size: 100MB
-        socket-timeout: 5S
-        connection-timeout: 10S
+            - http://127.0.0.1:6041/
+        username: root
+        password: taosdata
 elasticsearch:
     index:
         default-strategy: time-by-month #默认es的索引按月进行分表, direct则为直接操作索引.
@@ -125,6 +121,8 @@ hsweb:
     #    allopatric-login-modes:
     #      app: offlineOther
     permission:
+        initialize:
+            enabled-dimensions: api-client
         filter:
             enabled: true # 设置为true开启权限过滤,赋权时,不能赋予比自己多的权限.
             exclude-username: admin # admin用户不受上述限制
@@ -146,44 +144,6 @@ jetlinks:
         system:
             context:
                 server: ${spring.application.name}
-    # Kafka网络组件配置
-    network:
-        kafka-client:
-            system:
-                # 消费者组ID前缀，实际消费者组ID = {prefix}-{networkId}
-                consumer-group-prefix: "jetlinks-consumer"
-                # 每秒拉取次数（用于RateLimiter控制poll频率）
-                # 实际每秒最大消息数 = messages-per-second * max-poll-records
-                # 例如：messages-per-second=10, max-poll-records=100，则每秒最多1000条消息
-                messages-per-second: 10
-                # 每次拉取的最大消息数（影响吞吐量和内存）
-                max-poll-records: 100
-                # 偏移量重置策略：earliest（从头开始）, latest（从最新开始）
-                auto-offset-reset: "earliest"
-                # 会话超时时间（毫秒）
-                session-timeout-ms: 30000
-                # 心跳间隔（毫秒，通常为session-timeout-ms的1/3）
-                heartbeat-interval-ms: 10000
-                # 是否自动提交偏移量（false=手动提交，保证不丢消息）
-                enable-auto-commit: false
-                # 元数据刷新间隔（毫秒，较小值可更快发现新Topic）
-                metadata-max-age-ms: 10000
-                # 最大并发消费的分区数
-                max-partition-concurrency: 4
-                # Key反序列化器
-                key-deserializer: "org.apache.kafka.common.serialization.StringDeserializer"
-                # Value反序列化器（使用字节数组，交给协议处理器解析）
-                value-deserializer: "org.apache.kafka.common.serialization.ByteArrayDeserializer"
-                # 其他Kafka消费者配置
-                additional-configs:
-                    # 每次拉取的最小字节数
-                    fetch.min.bytes: "1"
-                    # 拉取等待的最大时间（毫秒）
-                    fetch.max.wait.ms: "500"
-                    # 每个分区拉取的最大字节数（默认1MB）
-                    # max.partition.fetch.bytes: "1048576"
-                    # 连接空闲超时时间（毫秒）
-                    # connections.max.idle.ms: "540000"
     device:
         storage:
             default-policy: timescaledb-row # 默认设备数据存储策略
@@ -215,10 +175,7 @@ logging:
         org.hswebframework.expands: error
         system: debug
         org.jetlinks.rule.engine: warn
-        org.jetlinks.supports.event: debug
-        org.jetlinks.community.device.message: debug
-        org.jetlinks.community.device.gateway: debug
-        org.jetlinks.community.network.kafka: debug
+        org.jetlinks.supports.event: warn
         org.springframework: warn
         org.jetlinks.community.device.message.writer: warn
         org.jetlinks.community.timeseries.micrometer: warn
